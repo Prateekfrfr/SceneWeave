@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-accent: var(--accent);
+}
+
+:root {
+  --bg: #0b1020;
+  --fg: #e2e8f0;
+  --accent: #6366f1;
+  color-scheme: light dark;
+}
+
+html,
+body,
+#root {
+  background-color: var(--bg);
+  color: var(--fg);
+  transition: background-color 400ms ease, color 400ms ease;
+  height: 100%; /* Ensure root takes full height */
+}
+
+.surface {
+  background-color: color-mix(in srgb, var(--bg) 86%, white 14%);
+  color: var(--fg);
+  border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
+  transition: background-color 400ms ease, color 400ms ease, border-color 400ms ease;
+}
+
+.surface-muted {
+  background-color: color-mix(in srgb, var(--bg) 92%, white 8%);
+  color: var(--fg);
+  border: 1px solid color-mix(in srgb, var(--fg) 10%, transparent);
+}
+
+.surface-ghost {
+  background-color: color-mix(in srgb, var(--bg) 75%, transparent);
+  color: var(--fg);
+  border: 1px solid color-mix(in srgb, var(--fg) 10%, transparent);
+}
+
+.grammar-error {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: #ef4444;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.scrollbar-hide {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, etc */
+}
+
+[contenteditable] {
+  overflow-y: auto; /* Force scroll */
+  max-height: 100%; /* Ensure it respects container */
+}
+
+[contenteditable][data-placeholder]:empty:before {
+  content: attr(data-placeholder);
+  color: color-mix(in srgb, var(--fg) 55%, transparent);
+  pointer-events: none;
+}
+
+/* Themes */
+.theme-t0 { --bg: #0b1020; --fg: #f8fafc; --accent: #818cf8; }
+.theme-t1 { --bg: #0f172a; --fg: #f8fafc; --accent: #38bdf8; }
+.theme-t2 { --bg: #f5f3ff; --fg: #111827; --accent: #7c3aed; }
+.theme-t3 { --bg: #fff7ed; --fg: #111827; --accent: #ea580c; }
+.theme-t4 { --bg: #ecfeff; --fg: #0f172a; --accent: #0891b2; }
+.theme-t5 { --bg: #f0fdf4; --fg: #064e3b; --accent: #16a34a; }
+.theme-t6 { --bg: #fff1f2; --fg: #3b0764; --accent: #e11d48; }
+.theme-t7 { --bg: #111827; --fg: #f8fafc; --accent: #c084fc; }
+
+.ripple-effect {
+  position: absolute;
+  border-radius: 9999px;
+  transform: scale(0);
+  animation: ripple 500ms ease-out;
+  background: rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}

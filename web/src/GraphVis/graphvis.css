@@ -1,0 +1,80 @@
+/* GraphVis theme + UI primitives (scoped to .gv-theme) */
+
+.gv-theme {
+  --gv-bg: #f8fafc;
+  --gv-panel: rgba(255, 255, 255, 0.92);
+  --gv-panel-solid: #ffffff;
+  --gv-border: rgba(15, 23, 42, 0.12);
+  --gv-text: #0f172a;
+  --gv-muted: #475569;
+  --gv-shadow: 0 14px 40px rgba(2, 6, 23, 0.10);
+  --gv-accent: #2563eb;
+
+  --gv-input-bg: rgba(255, 255, 255, 0.9);
+  --gv-input-border: rgba(15, 23, 42, 0.18);
+  --gv-input-text: #0f172a;
+  --gv-ring: rgba(37, 99, 235, 0.35);
+
+  color: var(--gv-text);
+  background: var(--gv-bg);
+}
+
+.gv-theme[data-theme="dark"] {
+  --gv-bg: #0b1220;
+  --gv-panel: rgba(17, 24, 39, 0.78);
+  --gv-panel-solid: #111827;
+  --gv-border: rgba(148, 163, 184, 0.18);
+  --gv-text: #e2e8f0;
+  --gv-muted: #94a3b8;
+  --gv-shadow: 0 16px 55px rgba(0, 0, 0, 0.45);
+  --gv-accent: #60a5fa;
+
+  --gv-input-bg: rgba(2, 6, 23, 0.35);
+  --gv-input-border: rgba(148, 163, 184, 0.22);
+  --gv-input-text: #e2e8f0;
+  --gv-ring: rgba(96, 165, 250, 0.35);
+}
+
+.gv-panel {
+  background: var(--gv-panel);
+  border: 1px solid var(--gv-border);
+  box-shadow: var(--gv-shadow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.gv-btn {
+  border: 1px solid var(--gv-border);
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--gv-text);
+}
+
+.gv-theme[data-theme="dark"] .gv-btn {
+  background: rgba(2, 6, 23, 0.28);
+}
+
+.gv-btn:hover {
+  border-color: rgba(37, 99, 235, 0.35);
+}
+
+.gv-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--gv-ring);
+}
+
+/* React Flow bits */
+.gv-theme .react-flow__controls button {
+  background: var(--gv-panel-solid);
+  color: var(--gv-text);
+  border-color: var(--gv-border);
+}
+
+.gv-theme[data-theme="dark"] .react-flow__controls button {
+  background: rgba(17, 24, 39, 0.9);
+}
+
+.gv-theme .react-flow__controls {
+  box-shadow: var(--gv-shadow);
+  border-radius: 10px;
+  overflow: hidden;
+}
